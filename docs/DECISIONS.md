@@ -1,6 +1,6 @@
 # Design & technical decisions
 
-Routine decisions taken autonomously while building the slice. Newest at the bottom of each section.
+Decisions taken while building the slice. Newest at the bottom of each section.
 
 ## Engine / project
 - **Godot 4.7.2 stable** (installed via Homebrew), Forward+ renderer, statically typed GDScript only.

@@ -127,7 +127,7 @@
   `tests/model_rig_test.tscn` verifies it with a code-built "imported" skeleton model — PASS.
 - Clean runs: `godot --headless --quit-after 600` (main + level) print no ERROR / WARNING; all 8 test scenes pass
   with zero errors and zero warnings (headless runs play no audio).
-- Documentation: `README.md` (Russian), `CREDITS.md`.
+- Documentation: `README.md`, `CREDITS.md`.
 
 ## Graphics pass (after M7)
 - Soft blob shadows under every character, enemies crumble into glowing sand on death, reflecting lotus pool with
@@ -142,7 +142,7 @@
 | Death, Ka heart, altars, leveling, saving | `tests/loop_test.tscn` (23 checks) |
 | All balance parameters in Resource files | `resources/attacks`, `resources/enemies`, `resources/balance`, `resources/animation` |
 | No TODO / pass stubs | `grep -rnE 'TODO|FIXME|^\s*pass\s*$' scripts tests tools` → 0 matches |
-| README in Russian (controls, running, model replacement) | `README.md` |
+| README (controls, running, model replacement) | `README.md` |
 | CREDITS.md | `CREDITS.md` (no external assets) |
 
 Bot playthrough: ~130 s of game time at full aggression with god mode (it absorbed ~850 damage). A human who

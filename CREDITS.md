@@ -21,4 +21,4 @@
 
 ## Adding assets
 If you replace placeholders with downloaded packs (Quaternius, KayKit, Mixamo …), list each asset here
-with its source URL and license, as described in `README.md`.
+with its source URL and license, as described in `docs/MODELS.md`.
