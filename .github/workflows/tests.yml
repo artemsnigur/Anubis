@@ -1,0 +1,21 @@
+name: tests
+on: [push, pull_request]
+env:
+  GODOT: 4.7.2-stable
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot
+        run: |
+          file=Godot_v${GODOT}_linux.x86_64
+          base=https://github.com/godotengine/godot/releases/download/$GODOT
+          curl -fsSLO "$base/$file.zip" && curl -fsSLO "$base/SHA512-SUMS.txt"
+          grep " $file.zip$" SHA512-SUMS.txt | sha512sum -c -
+          unzip -q "$file.zip" && sudo install "$file" /usr/local/bin/godot
+          rm -f "$file" "$file.zip" SHA512-SUMS.txt
+      - run: sh tools/check.sh
+      - run: sh tools/run_tests.sh
+      - if: failure()
+        run: tail -n 40 /tmp/duat_tests/*.log

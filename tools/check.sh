@@ -21,3 +21,4 @@ echo "$OUT"
 ERRS=$(echo "$OUT" | grep -c "SCRIPT ERROR")
 echo "check.sh: $ERRS script errors/warnings"
 rm -f override.cfg
+[ "$ERRS" -eq 0 ]
