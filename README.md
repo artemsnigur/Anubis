@@ -1,4 +1,4 @@
-# Heart of the Duat
+# Anubis
 
 A 3D action game set in the Egyptian underworld, made with Godot. You are an ushabti, a
 clay burial figure that has come to life. Fight your way through a necropolis to the Hall

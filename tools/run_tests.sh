@@ -8,8 +8,8 @@ LOGDIR="${TMPDIR:-/tmp}/duat_tests"
 mkdir -p "$LOGDIR"
 STATUS=0
 # Tests delete / write the save and the settings: keep the player's own files safe.
-USERDIR="$HOME/Library/Application Support/Godot/app_userdata/Heart of the Duat"
-[ -d "$HOME/.local/share/godot/app_userdata/Heart of the Duat" ] && USERDIR="$HOME/.local/share/godot/app_userdata/Heart of the Duat"
+USERDIR="$HOME/Library/Application Support/Godot/app_userdata/Anubis"
+[ -d "$HOME/.local/share/godot/app_userdata/Anubis" ] && USERDIR="$HOME/.local/share/godot/app_userdata/Anubis"
 for f in duat_save.json settings.cfg; do
   rm -f "$LOGDIR/backup_$f"
   [ -f "$USERDIR/$f" ] && cp "$USERDIR/$f" "$LOGDIR/backup_$f"

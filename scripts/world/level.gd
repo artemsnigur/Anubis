@@ -89,7 +89,7 @@ func _on_world_reset() -> void:
 func _level_started() -> void:
 	fader.fade_in(1.2)
 	if GameState.last_altar == &"":
-		hud.show_banner(level_name, "Heart of the Duat")
+		hud.show_banner(level_name, "Anubis")
 
 
 func _build_ui() -> void:
