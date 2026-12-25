@@ -43,7 +43,7 @@ var _smear_on: bool = false
 var _released_enemies: Array[CollisionObject3D] = []
 var _look_ahead_hold: Vector3 = Vector3.ZERO
 var _look_ahead_idle: float = 0.0
-var _last_step_msec: Dictionary = {}
+var _last_step_tick: Dictionary = {}
 
 
 func _combatant_ready() -> void:
@@ -566,10 +566,10 @@ func _footstep(side: StringName) -> void:
 	if not is_on_floor():
 		return
 	# Walk and run blend in sync, so both clips report the same step: keep one.
-	var now := Time.get_ticks_msec()
-	if now - int(_last_step_msec.get(side, 0)) < 120:
+	var now := Engine.get_physics_frames()
+	if now - int(_last_step_tick.get(side, 0)) < 0.12 * Engine.physics_ticks_per_second:
 		return
-	_last_step_msec[side] = now
+	_last_step_tick[side] = now
 	footstep_side.emit(side)
 	_step_toggle = not _step_toggle
 	var ev := &"footstep_stone" if global_position.y < -1.0 else &"footstep_sand"

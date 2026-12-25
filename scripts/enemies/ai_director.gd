@@ -5,7 +5,7 @@ extends Node
 
 var max_tokens: int = 2
 var holders: Array[Node] = []
-var _cooldown_until: Dictionary = {}
+var _cooldown_until: Dictionary = {}   # physics tick, so pauses and slow motion count correctly
 
 
 static func get_instance(tree: SceneTree) -> AIDirector:
@@ -34,7 +34,7 @@ func request(enemy: Node) -> bool:
 	_clean()
 	if holders.has(enemy):
 		return true
-	var now := Time.get_ticks_msec()
+	var now := Engine.get_physics_frames()
 	if int(_cooldown_until.get(enemy.get_instance_id(), 0)) > now:
 		return false
 	if holders.size() >= max_tokens:
@@ -46,7 +46,7 @@ func request(enemy: Node) -> bool:
 func release(enemy: Node) -> void:
 	if holders.has(enemy):
 		holders.erase(enemy)
-		_cooldown_until[enemy.get_instance_id()] = Time.get_ticks_msec() + int(GameState.balance.token_cooldown * 1000.0)
+		_cooldown_until[enemy.get_instance_id()] = Engine.get_physics_frames() + int(GameState.balance.token_cooldown * Engine.physics_ticks_per_second)
 
 
 func has_token(enemy: Node) -> bool:

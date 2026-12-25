@@ -4,7 +4,8 @@ extends Node
 ## state timers and movement stop while the rest of the world keeps running.
 ## Global slow motion via Engine.time_scale is reserved for special moments.
 
-var _slowmo_until_msec: int = 0
+var _slowmo_active: int = 0   # slow motions still running
+var _slowmo_run: int = 0      # changes with reset(), so older ones end without effect
 
 
 func _ready() -> void:
@@ -26,15 +27,20 @@ func freeze(targets: Array, duration: float, heavy: bool = false) -> void:
 
 
 ## Global slow motion for `real_duration` seconds of real time.
+## When several overlap, normal speed returns after the last one ends.
 func slow_motion(scale: float, real_duration: float) -> void:
 	Engine.time_scale = scale
-	var until := Time.get_ticks_msec() + int(real_duration * 1000.0)
-	_slowmo_until_msec = maxi(_slowmo_until_msec, until)
+	_slowmo_active += 1
+	var run := _slowmo_run
 	await get_tree().create_timer(real_duration, true, false, true).timeout
-	if Time.get_ticks_msec() >= _slowmo_until_msec - 5:
+	if run != _slowmo_run:
+		return
+	_slowmo_active -= 1
+	if _slowmo_active == 0:
 		Engine.time_scale = 1.0
 
 
 func reset() -> void:
-	_slowmo_until_msec = 0
+	_slowmo_run += 1
+	_slowmo_active = 0
 	Engine.time_scale = 1.0

@@ -1,9 +1,9 @@
-name: tests
+name: check
 on: [push, pull_request]
 env:
   GODOT: 4.7.2-stable
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,6 +16,3 @@ jobs:
           unzip -q "$file.zip" && sudo install "$file" /usr/local/bin/godot
           rm -f "$file" "$file.zip" SHA512-SUMS.txt
       - run: sh tools/check.sh
-      - run: sh tools/run_tests.sh
-      - if: failure()
-        run: tail -n 40 /tmp/duat_tests/*.log

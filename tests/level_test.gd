@@ -98,10 +98,15 @@ func _run() -> void:
 	await _wait(3.5)
 	_check(lv.pulled and (level.get("shortcut_gate") as Gate).is_open, "lever opens the shortcut gate")
 	_check(GameState.get_flag(&"shortcut_open"), "shortcut flag stored")
-	var short := _path(start, lever)
-	var length := 0.0
-	for k in range(1, short.size()):
-		length += short[k - 1].distance_to(short[k])
+	# The navmesh is baked on another thread: wait for the result, not for a number of frames.
+	var length := INF
+	var deadline := Time.get_ticks_msec() + 10000
+	while length >= 45.0 and Time.get_ticks_msec() < deadline:
+		await get_tree().physics_frame
+		var short := _path(start, lever)
+		length = 0.0 if short.size() > 1 else INF
+		for k in range(1, short.size()):
+			length += short[k - 1].distance_to(short[k])
 	_check(length < 45.0, "navmesh rebaked: start -> lever now %.0f m through the gate" % length)
 	for l in _log:
 		print(l)
